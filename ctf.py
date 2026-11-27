@@ -46,7 +46,7 @@ for _s in ("stdout", "stderr"):
         except Exception:
             pass
 
-BASE = os.environ.get("CTF_URL", "https://ctf.iiitb.ac.in").rstrip("/")
+BASE = os.environ.get("CTF_URL", "").rstrip("/")
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(ROOT, ".ctf")
 CLAIMS = os.path.join(STATE, "claims")
@@ -99,6 +99,9 @@ def _session():
 
 
 def _req(path, method="GET", body=None, headers=None, raw=False):
+    if not path.startswith("http") and not BASE:
+        sys.exit("ERROR: set CTF_URL, e.g.  $env:CTF_URL='https://ctf.example.com'  "
+                 "(or export CTF_URL=... on Linux/macOS)")
     url = path if path.startswith("http") else BASE + path
     data = None
     h = {

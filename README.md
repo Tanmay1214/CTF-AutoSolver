@@ -44,6 +44,9 @@ cd CTF-AutoSolver
 
 python -m pip install -r requirements.txt
 
+# 0. point the toolkit at YOUR event (required)
+$env:CTF_URL = "https://ctf.your-event.example"
+
 # 1. your CTFd session cookie (never committed - .ctf/ is gitignored)
 New-Item -ItemType Directory -Force .ctf | Out-Null
 Set-Content .ctf\session.txt -Value 'PASTE_SESSION_COOKIE_HERE' -NoNewline
@@ -67,6 +70,19 @@ Run only the categories that matter for the current wave:
 ```powershell
 .\launch.ps1 -Categories web,crypto,rev
 ```
+
+## Reusing for a new event
+
+Two things are event-specific by design — change them before the next CTF:
+
+1. **`CTF_URL`** — always set it (the toolkit refuses to guess).
+2. **Agent template** — `gen_agents.py` contains the flag format (`zensectf{{...}}`), the
+   `ssh kali` tooling note, and the per-category playbooks. Edit `TEMPLATE` / `FOCUS`, then
+   re-run `python gen_agents.py`. If your agents use a different model, update the `-Model`
+   default in `launch.ps1`.
+
+`supervisor.py` also has a hardcoded `TARGETS` list from the original event — edit it to the
+challenge ids and ports you want it to babysit, or simply don't use it.
 
 ## Why the shared toolkit matters
 
