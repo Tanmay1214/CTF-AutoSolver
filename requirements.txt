@@ -1,0 +1,9 @@
+# Core toolkit uses only the Python standard library.
+# Crypto helper scripts (meta/long-night) need pycryptodome.
+pycryptodome>=3.20
+
+# Optional, only for the pwn example scripts:
+# pwntools>=4.11
+
+# Optional, only for session-specific big-int scripts:
+# gmpy2>=2.1

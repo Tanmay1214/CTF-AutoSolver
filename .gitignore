@@ -1,0 +1,16 @@
+# Never commit credentials or run artifacts
+.ctf/
+logs/
+workspace/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Event-specific working data
+longnight-win/
+
+# Downloaded challenge attachments
+room_with_a_view.jpg
