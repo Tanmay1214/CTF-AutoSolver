@@ -71,6 +71,24 @@ Run only the categories that matter for the current wave:
 .\launch.ps1 -Categories web,crypto,rev
 ```
 
+## Install the playbooks (once)
+
+The agents load their category playbooks from `skills/`. Vendor them into your global skills
+directory first, or every agent starts blind:
+
+```powershell
+.\install-skills.ps1        # Windows -> ~/.agents/skills
+```
+
+```bash
+./install-skills.sh         # Linux / macOS
+```
+
+12 skills: `solve-challenge`, `ctf-web`, `ctf-pwn`, `ctf-crypto`, `ctf-reverse`,
+`ctf-forensics`, `ctf-misc`, `ctf-osint`, `ctf-malware`, `ctf-ai-ml`,
+`ctf-similar-search`, `ctf-writeup`. MIT, vendored from
+[ljagiello/ctf-skills](https://github.com/ljagiello/ctf-skills) — see `skills/README.md`.
+
 ## Reusing for a new event
 
 Two things are event-specific by design — change them before the next CTF:
@@ -161,6 +179,8 @@ launch.ps1 / stop.ps1 / watch.ps1
 supervisor.py           unattended challenge supervisor (edit TARGETS per event)
 verify_ctf.py           mock-CTFd regression suite
 verify_agents.py        agent wiring check
+install-skills.ps1/.sh  install the playbooks into ~/.agents/skills
+skills/                 12 CTF playbooks (MIT, from ljagiello/ctf-skills)
 .opencode/agents/       ctf-web, ctf-pwn, ctf-crypto, ctf-rev,
                         ctf-forensics, ctf-misc, ctf-osint
 README-CTF-OPS.md       the long-form runbook from the live event
